@@ -1,0 +1,12 @@
+node_modules/
+dist/
+artifacts/
+cache/
+coverage/
+.env
+.env.local
+.DS_Store
+package-lock.json
+web/dist/
+contracts/artifacts/
+contracts/cache/

@@ -1,0 +1,15 @@
+{
+  "name": "polyclinic-web3-system",
+  "private": true,
+  "workspaces": [
+    "contracts",
+    "web"
+  ],
+  "scripts": {
+    "install:all": "npm install --workspaces",
+    "dev:web": "npm --workspace web run dev",
+    "build:web": "npm --workspace web run build",
+    "compile:contracts": "npm --workspace contracts run compile",
+    "deploy:contracts": "npm --workspace contracts run deploy:sepolia"
+  }
+}
