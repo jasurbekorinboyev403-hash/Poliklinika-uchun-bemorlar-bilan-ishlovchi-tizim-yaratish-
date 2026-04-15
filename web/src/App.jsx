@@ -11,7 +11,8 @@ const emptyCardForm = {
   dateOfBirth: "",
   bloodGroup: "",
   allergies: "",
-  emergencyContact: ""
+  emergencyContact: "",
+  passphrase: ""
 };
 
 const emptyRecordForm = {
@@ -125,12 +126,19 @@ export default function App() {
   async function savePatientCard(event) {
     event.preventDefault();
     try {
-      const seed = `${cardForm.fullName}:${cardForm.dateOfBirth}`;
-      const encryptedCard = await encryptJson(cardForm, seed);
+      const payload = {
+        fullName: cardForm.fullName,
+        dateOfBirth: cardForm.dateOfBirth,
+        bloodGroup: cardForm.bloodGroup,
+        allergies: cardForm.allergies,
+        emergencyContact: cardForm.emergencyContact
+      };
+      const encryptedCard = await encryptJson(payload, cardForm.passphrase);
       const cardHash = await sha256Hex(encryptedCard);
       const tx = await contract.upsertPatientCard(encryptedCard, cardHash);
       await tx.wait();
       setStatus("Bemor kartasi saqlandi");
+      setCardForm(emptyCardForm);
     } catch (error) {
       setStatus(error.shortMessage || error.message);
     }
@@ -323,6 +331,7 @@ export default function App() {
           <input placeholder="Qon guruhi" value={cardForm.bloodGroup} onChange={(event) => setCardForm((prev) => ({ ...prev, bloodGroup: event.target.value }))} />
           <input placeholder="Allergiyalar" value={cardForm.allergies} onChange={(event) => setCardForm((prev) => ({ ...prev, allergies: event.target.value }))} />
           <input placeholder="Favqulodda aloqa" value={cardForm.emergencyContact} onChange={(event) => setCardForm((prev) => ({ ...prev, emergencyContact: event.target.value }))} />
+          <input placeholder="Kartani shifrlash paroli" value={cardForm.passphrase} onChange={(event) => setCardForm((prev) => ({ ...prev, passphrase: event.target.value }))} />
           <button className="primary" type="submit">Kartani saqlash</button>
         </form>
       </Section>
